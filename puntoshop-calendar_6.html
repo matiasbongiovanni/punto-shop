@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reprogramar entrega - PuntoShop</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{margin:0;background:#f7f7f7;min-height:100vh;font-family:'Inter',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;display:flex;flex-direction:column;}
+
+  /* ── ANNOUNCEMENT BAR ── */
+  .announcement-bar{
+    background:#d32f2f;
+    color:#fff;
+    text-align:center;
+    padding:14px 16px;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+  }
+  .announcement-bar svg{flex-shrink:0;width:16px;height:16px;}
+
+  /* ── NAVBAR ── */
+  .navbar{
+    background:#fff;
+    
+    padding:0 80px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:relative;
+    height:200px;
+  }
+
+  .nav-left{
+    display:flex;
+    align-items:center;
+    gap:28px;
+  }
+  .nav-left a{
+    color:#111;
+    font-size:15px;
+    font-weight:400;
+    text-decoration:none;
+    white-space:nowrap;
+    letter-spacing:.01em;
+  }
+  .nav-left a:hover{color:#d32f2f;}
+
+  .nav-logo{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+  }
+  .nav-logo img{
+    height:78px;
+    display:block;
+  }
+
+  .nav-right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+  }
+  .nav-right svg{
+    width:20px;height:20px;
+    color:#111;
+    cursor:pointer;
+    stroke-width:1.5;
+  }
+  .nav-right svg:hover{color:#d32f2f;}
+
+  /* ── MAIN CONTENT ── */
+  .main-content{flex:1;}
+
+  /* ── CALENDAR ── */
+  .cal-wrap{max-width:480px;margin:40px auto;text-align:center;padding:28px 24px;background:linear-gradient(160deg,#fffaf0,#ffffff);border-radius:24px;border:1px solid #f3e0b8;}
+  .cal-wrap h2{font-size:26px;color:#c97f0a;margin:8px 0;font-weight:bold;}
+  .cal-wrap p{font-size:16px;color:#7a6433;line-height:1.5;margin:0 auto 20px;max-width:380px;}
+  .cal-dias{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:22px;}
+  .cal-dias button{flex:1 1 40%;min-width:130px;background:#fff;border:2px solid #f3d28a;color:#c97f0a;font-size:15px;font-weight:bold;padding:14px 10px;border-radius:12px;cursor:pointer;transition:.15s;}
+  .cal-dias button.sel{background:#f3941d;color:#fff;border-color:#f3941d;}
+  #cal-confirmar{width:90%;background:#cdd8d2;color:#fff;font-size:17px;font-weight:bold;border:none;padding:16px;border-radius:14px;cursor:not-allowed;}
+  #cal-confirmar.activo{background:#13a868;cursor:pointer;}
+  .cal-wa{display:inline-block;margin-top:20px;background:#25d366;color:#fff;font-size:16px;font-weight:bold;text-decoration:none;padding:14px 26px;border-radius:14px;box-shadow:0 6px 16px rgba(37,211,102,.35);}
+
+  /* ── FOOTER ── */
+  footer{
+    background:#d32f2f;
+    color:#fff;
+    padding:40px 80px;
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    align-items:center;
+    gap:24px;
+  }
+
+  .footer-left{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .footer-left a{
+    color:#fff;
+    font-size:14px;
+    font-weight:400;
+    text-decoration:none;
+    opacity:.9;
+  }
+  .footer-left a:hover{opacity:1;text-decoration:underline;}
+
+  .footer-center{
+    display:flex;
+    justify-content:center;
+  }
+  .footer-center img{
+    width:110px;
+    height:110px;
+    object-fit:contain;
+    border-radius:16px;
+    background:#fff;
+    padding:8px;
+  }
+
+  .footer-right{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .footer-right h3{
+    font-size:20px;
+    font-weight:700;
+    color:#fff;
+    margin-bottom:4px;
+  }
+  .footer-right input[type="email"]{
+    width:100%;
+    padding:12px 16px;
+    border:1.5px solid rgba(255,255,255,.6);
+    border-radius:6px;
+    background:rgba(255,255,255,.1);
+    color:#fff;
+    font-size:14px;
+    font-family:inherit;
+    outline:none;
+  }
+  .footer-right input[type="email"]::placeholder{color:rgba(255,255,255,.75);}
+  .footer-right input[type="email"]:focus{border-color:#fff;background:rgba(255,255,255,.18);}
+  .footer-right button{
+    width:100%;
+    padding:13px 16px;
+    background:#fff;
+    color:#d32f2f;
+    font-size:15px;
+    font-weight:700;
+    font-family:inherit;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    letter-spacing:.03em;
+  }
+  .footer-right button:hover{background:#f5f5f5;}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/>
+  </svg>
+  Paga al Recibir – Ofertas HOT SALE
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-left">
+    <a href="#">Inicio</a>
+    <a href="#">Contacto</a>
+    <a href="#">Catalogo</a>
+  </div>
+
+  <div class="nav-logo">
+    <img src="https://punto-shop-605.myshopify.com/cdn/shop/files/Logo_punto_shop_sin_fondo_1842e6d2-95df-42e0-a3eb-3708e8ab05a9.png?v=1778362144&width=500" alt="PuntoShop">
+  </div>
+
+  <div class="nav-right">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+    </svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+    </svg>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+  <div class="cal-wrap">
+    <div style="font-size:60px;line-height:1;">📅</div>
+    <h2>Elegí tu nueva fecha<br><span style="color:#07882c;"><em>Entrega: Entre 4pm y 9pm</em></span></h2>
+    <p id="cal-sub">Seleccioná el día que quieras recibir tu pedido 👇</p>
+
+    <div class="cal-dias" id="cal-dias"></div>
+
+    <button id="cal-confirmar" disabled>Confirmar fecha</button>
+
+    <div id="cal-ok" style="display:none;">
+      <div style="font-size:60px;">✅</div>
+      <h2 style="color:#0c7a4d;">¡Fecha confirmada!</h2>
+      <p>Tu pedido será entregado el <strong id="cal-fecha-elegida" style="color:#0c7a4d;"></strong> entre las <strong>4:00 pm y 9:00 pm</strong>.<br>¡Gracias! 💚</p>
+      <a class="cal-wa" href="https://api.whatsapp.com/send/?phone=5491156005586" target="_blank">💬 Escribinos por WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <a href="#">Politicas de devolucion</a>
+  </div>
+
+  <div class="footer-center">
+    <img src="https://punto-shop-605.myshopify.com/cdn/shop/files/Logo_punto_shop.png?v=1778356313&width=760" alt="PuntoShop">
+  </div>
+
+  <div class="footer-right">
+    <h3>Newsletter</h3>
+    <input type="email" placeholder="Correo electrónico">
+    <button>Registrar</button>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var WEBHOOK = "https://meteoro-n8n.y5n0hs.easypanel.host/webhook/punto-shop-reagenda";
+  var params = new URLSearchParams(window.location.search);
+  var pedido = params.get("pedido") || "";
+  var cliente = params.get("cliente") || "";
+  var telefono = params.get("telefono") || "";
+
+  var feriados = ["2026-06-15","2026-07-09","2026-07-10","2026-08-17","2026-10-12","2026-11-23","2026-12-07","2026-12-08","2026-12-25"];
+
+  var dias = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  var meses = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var cont = document.getElementById('cal-dias');
+  var btn = document.getElementById('cal-confirmar');
+  var elegida = "";
+
+  function esFeriado(d){
+    var y = d.getFullYear();
+    var m = ("0"+(d.getMonth()+1)).slice(-2);
+    var dd = ("0"+d.getDate()).slice(-2);
+    return feriados.indexOf(y+"-"+m+"-"+dd) !== -1;
+  }
+
+  var hoy = new Date();
+  var generados = 0, i = 1;
+  while(generados < 6 && i < 20){
+    var d = new Date(hoy);
+    d.setDate(hoy.getDate() + i);
+    var dow = d.getDay();
+    if(dow !== 0 && dow !== 6 && !esFeriado(d)){
+      var texto = dias[dow] + " " + d.getDate() + " " + meses[d.getMonth()];
+      var b = document.createElement('button');
+      b.textContent = texto;
+      b.setAttribute('data-fecha', texto);
+      b.onclick = function(){
+        var todos = cont.querySelectorAll('button');
+        for(var j=0;j<todos.length;j++){ todos[j].classList.remove('sel'); }
+        this.classList.add('sel');
+        elegida = this.getAttribute('data-fecha');
+        btn.disabled = false;
+        btn.classList.add('activo');
+      };
+      cont.appendChild(b);
+      generados++;
+    }
+    i++;
+  }
+
+  btn.onclick = function(){
+    if(!elegida) return;
+    var url = WEBHOOK + "?pedido=" + encodeURIComponent(pedido)
+      + "&cliente=" + encodeURIComponent(cliente)
+      + "&telefono=" + encodeURIComponent(telefono)
+      + "&fecha=" + encodeURIComponent(elegida);
+    fetch(url, {method:"GET", mode:"no-cors"});
+    document.getElementById('cal-fecha-elegida').textContent = elegida;
+    cont.style.display = "none";
+    btn.style.display = "none";
+    document.getElementById('cal-sub').style.display = "none";
+    document.getElementById('cal-ok').style.display = "block";
+  };
+})();
+</script>
+</body>
+</html>
